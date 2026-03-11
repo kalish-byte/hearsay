@@ -17,6 +17,7 @@ interface AudioControlsProps {
   selectedVoice: string;
   skipCitations: boolean;
   skipFootnotes: boolean;
+  ttsMode: "browser" | "elevenlabs" | "speechify";
   onTogglePlay: () => void;
   onStop: () => void;
   onSkip: (dir: number) => void;
@@ -37,6 +38,7 @@ export default function AudioControls({
   selectedVoice,
   skipCitations,
   skipFootnotes,
+  ttsMode,
   onTogglePlay,
   onStop,
   onSkip,
@@ -50,10 +52,21 @@ export default function AudioControls({
   return (
     <div className="lg:col-span-1">
       <div className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] p-6 sticky top-4 space-y-6">
-        <h2 className="text-lg font-semibold flex items-center gap-2">
-          <Headphones className="w-5 h-5 text-[var(--color-accent)]" />
-          Audio
-        </h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold flex items-center gap-2">
+            <Headphones className="w-5 h-5 text-[var(--color-accent)]" />
+            Audio
+          </h2>
+          <span className={`px-2 py-0.5 text-xs rounded-full border ${
+            ttsMode === "speechify"
+              ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
+              : ttsMode === "elevenlabs"
+                ? "bg-purple-500/10 text-purple-400 border-purple-500/20"
+                : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+          }`}>
+            {ttsMode === "speechify" ? "Speechify" : ttsMode === "elevenlabs" ? "ElevenLabs" : "Browser TTS"}
+          </span>
+        </div>
 
         {/* Progress */}
         <div>
@@ -147,7 +160,7 @@ export default function AudioControls({
                 </option>
               ))
             ) : (
-              <option value="21m00Tcm4TlvDq8ikWAM">Rachel (default)</option>
+              <option value="">Loading voices...</option>
             )}
           </select>
         </div>

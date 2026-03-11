@@ -11,12 +11,12 @@ const FEATURES = [
   {
     icon: BookOpen,
     title: "AI Reads It",
-    description: "OCR extracts text and identifies citations & footnotes",
+    description: "Built-in OCR extracts text and identifies citations & footnotes",
   },
   {
     icon: Headphones,
     title: "Listen & Learn",
-    description: "Natural voice reads aloud — skip citations, adjust speed",
+    description: "Your browser reads aloud — skip citations, adjust speed. Upgrade to ElevenLabs for premium voices",
   },
 ];
 

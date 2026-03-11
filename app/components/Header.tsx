@@ -10,10 +10,10 @@ export default function Header() {
         <span className="text-xs font-medium text-[var(--color-muted)]">AI-Powered Legal Text Reader</span>
       </div>
       <h1 className="text-4xl font-bold bg-gradient-to-r from-white via-[var(--color-accent-light)] to-[var(--color-accent)] bg-clip-text text-transparent mb-3">
-        Law Textbook TTS
+        Hearsay
       </h1>
       <p className="text-[var(--color-muted)] text-lg">
-        Upload textbook pages, skip the citations, listen to what matters
+        Turn your textbook into a podcast
       </p>
     </header>
   );

@@ -6,10 +6,13 @@ import { Settings2, ChevronDown, CheckCircle2, Eye, EyeOff } from "lucide-react"
 interface ApiKeySetupProps {
   ocrKey: string;
   ttsKey: string;
+  speechifyKey: string;
   onSaveOcrKey: (key: string) => void;
   onSaveTtsKey: (key: string) => void;
+  onSaveSpeechifyKey: (key: string) => void;
   onRemoveOcrKey: () => void;
   onRemoveTtsKey: () => void;
+  onRemoveSpeechifyKey: () => void;
   defaultOpen?: boolean;
 }
 
@@ -91,13 +94,17 @@ function KeyCard({
 export default function ApiKeySetup({
   ocrKey,
   ttsKey,
+  speechifyKey,
   onSaveOcrKey,
   onSaveTtsKey,
+  onSaveSpeechifyKey,
   onRemoveOcrKey,
   onRemoveTtsKey,
+  onRemoveSpeechifyKey,
   defaultOpen = true,
 }: ApiKeySetupProps) {
   const [showSetup, setShowSetup] = useState(defaultOpen);
+  const hasAnyKey = ocrKey || ttsKey || speechifyKey;
 
   return (
     <div className="mb-8 animate-fade-in" style={{ animationDelay: "0.1s" }}>
@@ -106,29 +113,43 @@ export default function ApiKeySetup({
         className="flex items-center gap-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors mb-3"
       >
         <Settings2 className="w-4 h-4" />
-        API Keys
+        Upgrade with API Keys
+        <span className="text-xs text-[var(--color-muted)] opacity-60">(optional)</span>
         <ChevronDown className={`w-4 h-4 transition-transform ${showSetup ? "rotate-180" : ""}`} />
-        {ocrKey && ttsKey && <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />}
+        {hasAnyKey && <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-success)]" />}
       </button>
 
       {showSetup && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <KeyCard
-            label="OCR.space API Key"
-            linkText="Get free key"
-            linkHref="https://ocr.space/ocrapi"
-            savedKey={ocrKey}
-            onSave={onSaveOcrKey}
-            onRemove={onRemoveOcrKey}
-          />
-          <KeyCard
-            label="ElevenLabs API Key"
-            linkText="Get key"
-            linkHref="https://elevenlabs.io"
-            savedKey={ttsKey}
-            onSave={onSaveTtsKey}
-            onRemove={onRemoveTtsKey}
-          />
+        <div className="space-y-4">
+          <p className="text-xs text-[var(--color-muted)] -mt-1 mb-2">
+            Works out of the box with browser OCR &amp; TTS. Add API keys for better accuracy and natural-sounding voices.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <KeyCard
+              label="OCR.space API Key"
+              linkText="Get free key"
+              linkHref="https://ocr.space/ocrapi"
+              savedKey={ocrKey}
+              onSave={onSaveOcrKey}
+              onRemove={onRemoveOcrKey}
+            />
+            <KeyCard
+              label="ElevenLabs API Key"
+              linkText="Get key"
+              linkHref="https://elevenlabs.io"
+              savedKey={ttsKey}
+              onSave={onSaveTtsKey}
+              onRemove={onRemoveTtsKey}
+            />
+            <KeyCard
+              label="Speechify API Key"
+              linkText="Get key"
+              linkHref="https://speechify.com/api/"
+              savedKey={speechifyKey}
+              onSave={onSaveSpeechifyKey}
+              onRemove={onRemoveSpeechifyKey}
+            />
+          </div>
         </div>
       )}
     </div>

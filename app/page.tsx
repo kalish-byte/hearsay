@@ -16,6 +16,7 @@ export default function Home() {
   // API keys
   const [ocrKey, setOcrKey] = useState("");
   const [ttsKey, setTtsKey] = useState("");
+  const [speechifyKey, setSpeechifyKey] = useState("");
   const [keysLoaded, setKeysLoaded] = useState(false);
 
   // Files
@@ -33,7 +34,7 @@ export default function Home() {
   const [skipFootnotes, setSkipFootnotes] = useState(false);
 
   // Audio player
-  const player = useAudioPlayer(segments, ttsKey, skipCitations, skipFootnotes);
+  const player = useAudioPlayer(segments, ttsKey, speechifyKey, skipCitations, skipFootnotes);
 
   // Derived
   const playable = segments.filter((s) => {
@@ -47,9 +48,11 @@ export default function Home() {
   useEffect(() => {
     const savedOcr = sessionStorage.getItem("ocrspace_api_key");
     const savedTts = sessionStorage.getItem("elevenlabs_api_key");
+    const savedSpeechify = sessionStorage.getItem("speechify_api_key");
     if (savedOcr) setOcrKey(savedOcr);
     if (savedTts) setTtsKey(savedTts);
-    if (savedOcr || savedTts) setKeysLoaded(true);
+    if (savedSpeechify) setSpeechifyKey(savedSpeechify);
+    if (savedOcr || savedTts || savedSpeechify) setKeysLoaded(true);
   }, []);
 
   // Key management
@@ -68,6 +71,14 @@ export default function Home() {
   const removeTtsKey = () => {
     setTtsKey("");
     sessionStorage.removeItem("elevenlabs_api_key");
+  };
+  const saveSpeechifyKey = (key: string) => {
+    setSpeechifyKey(key);
+    sessionStorage.setItem("speechify_api_key", key);
+  };
+  const removeSpeechifyKey = () => {
+    setSpeechifyKey("");
+    sessionStorage.removeItem("speechify_api_key");
   };
 
   // File handling
@@ -134,10 +145,13 @@ export default function Home() {
         <ApiKeySetup
           ocrKey={ocrKey}
           ttsKey={ttsKey}
+          speechifyKey={speechifyKey}
           onSaveOcrKey={saveOcrKey}
           onSaveTtsKey={saveTtsKey}
+          onSaveSpeechifyKey={saveSpeechifyKey}
           onRemoveOcrKey={removeOcrKey}
           onRemoveTtsKey={removeTtsKey}
+          onRemoveSpeechifyKey={removeSpeechifyKey}
           defaultOpen={!keysLoaded}
         />
 
@@ -183,6 +197,7 @@ export default function Home() {
               selectedVoice={player.selectedVoice}
               skipCitations={skipCitations}
               skipFootnotes={skipFootnotes}
+              ttsMode={player.ttsMode}
               onTogglePlay={player.togglePlay}
               onStop={player.stopPlayback}
               onSkip={player.skip}
@@ -199,7 +214,7 @@ export default function Home() {
 
         {/* Footer */}
         <footer className="mt-12 text-center text-xs text-[var(--color-muted)] opacity-50">
-          Powered by OCR.space + ElevenLabs &mdash; Built with love for law students
+          Hearsay &mdash; Built with love for law students
         </footer>
       </div>
     </div>

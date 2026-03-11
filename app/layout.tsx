@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Law Textbook TTS",
-  description: "Upload textbook pages, skip the citations, listen to what matters",
+  title: "Hearsay — Turn your textbook into a podcast",
+  description: "Upload textbook photos, skip the citations, and listen to what matters. Free, open-source, no account required.",
 };
 
 export default function RootLayout({
